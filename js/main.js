@@ -17,7 +17,7 @@ const revealObserver = new IntersectionObserver(
 let lightboxOpen = false;
 let menuOpen = false;
 let lastFocus = null;
-let compareRatio = 0.5;
+let setLightboxCompare = () => {};
 
 function escapeHtml(value) {
   return String(value)
@@ -142,14 +142,73 @@ function renderProjects() {
   paint();
 }
 
-function setCompare(ratio) {
-  compareRatio = Math.min(1, Math.max(0, ratio));
-  const before = document.querySelector("#compare-before");
-  const handle = document.querySelector("#compare-handle");
-  const reveal = (1 - compareRatio) * 100;
-  before.style.clipPath = `inset(0 ${reveal}% 0 0)`;
-  handle.style.left = `${compareRatio * 100}%`;
-  handle.setAttribute("aria-valuenow", String(Math.round(compareRatio * 100)));
+function bindCompare(root) {
+  const before = root.querySelector("[data-compare-before]");
+  const handle = root.querySelector("[data-compare-handle]");
+  let ratio = 0.5;
+  let dragging = false;
+
+  function setRatio(next) {
+    ratio = Math.min(1, Math.max(0, next));
+    before.style.clipPath = `inset(0 ${(1 - ratio) * 100}% 0 0)`;
+    handle.style.left = `${ratio * 100}%`;
+    handle.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+  }
+
+  function ratioFromEvent(event) {
+    const rect = root.getBoundingClientRect();
+    if (!rect.width) return ratio;
+    return (event.clientX - rect.left) / rect.width;
+  }
+
+  root.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    root.setPointerCapture(event.pointerId);
+    setRatio(ratioFromEvent(event));
+  });
+  root.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    setRatio(ratioFromEvent(event));
+  });
+  const stopDrag = () => {
+    dragging = false;
+  };
+  root.addEventListener("pointerup", stopDrag);
+  root.addEventListener("pointercancel", stopDrag);
+  handle.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setRatio(ratio - 0.02);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setRatio(ratio + 0.02);
+    }
+  });
+  setRatio(0.5);
+  return setRatio;
+}
+
+function renderBeforeAfter() {
+  const grid = document.querySelector("#before-after-grid");
+  grid.innerHTML = projects
+    .map(
+      (project, index) => `<article class="card before-card reveal" style="transition-delay:${(index % 2) * 80}ms">
+        <p class="eyebrow">${escapeHtml(project.category)}</p>
+        <h3>${escapeHtml(project.title)}</h3>
+        <div class="compare">
+          <img class="compare-after" src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="lazy" draggable="false">
+          <img class="compare-before" data-compare-before src="${project.beforeImage}" alt="${escapeHtml(project.title)} before renovation" width="${project.width}" height="${project.height}" loading="lazy" draggable="false">
+          <span class="compare-label before">Before</span>
+          <span class="compare-label after">After</span>
+          <button class="compare-handle" data-compare-handle type="button" role="slider" aria-label="Reveal the before photo for ${escapeHtml(project.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+        </div>
+        <p>${escapeHtml(project.description)}</p>
+      </article>`,
+    )
+    .join("");
+  grid.querySelectorAll(".compare").forEach((compare) => bindCompare(compare));
+  observeReveals(grid);
 }
 
 function openLightbox(project, trigger) {
@@ -168,7 +227,7 @@ function openLightbox(project, trigger) {
   before.height = project.height;
   after.width = project.width;
   after.height = project.height;
-  setCompare(0.5);
+  setLightboxCompare(0.5);
   lightboxOpen = true;
   dialog.classList.add("is-open");
   dialog.setAttribute("aria-hidden", "false");
@@ -187,40 +246,11 @@ function closeLightbox() {
 
 function initLightbox() {
   const dialog = document.querySelector("#lightbox");
-  const compare = document.querySelector("#compare");
+  const before = document.querySelector("#compare-before");
   const handle = document.querySelector("#compare-handle");
-  let dragging = false;
-
-  function ratioFromEvent(event) {
-    const rect = compare.getBoundingClientRect();
-    if (!rect.width) return compareRatio;
-    return (event.clientX - rect.left) / rect.width;
-  }
-
-  compare.addEventListener("pointerdown", (event) => {
-    dragging = true;
-    compare.setPointerCapture(event.pointerId);
-    setCompare(ratioFromEvent(event));
-  });
-  compare.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
-    setCompare(ratioFromEvent(event));
-  });
-  const stopDrag = () => {
-    dragging = false;
-  };
-  compare.addEventListener("pointerup", stopDrag);
-  compare.addEventListener("pointercancel", stopDrag);
-  handle.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      setCompare(compareRatio - 0.02);
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      setCompare(compareRatio + 0.02);
-    }
-  });
+  before.setAttribute("data-compare-before", "");
+  handle.setAttribute("data-compare-handle", "");
+  setLightboxCompare = bindCompare(document.querySelector("#compare"));
   document.querySelector("#dialog-close").addEventListener("click", closeLightbox);
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeLightbox();
@@ -408,6 +438,7 @@ initScrollSpy();
 observeReveals();
 renderServices();
 renderProjects();
+renderBeforeAfter();
 initLightbox();
 initTestimonials();
 initAbout();

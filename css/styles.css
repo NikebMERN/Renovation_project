@@ -155,8 +155,8 @@ p { margin: 0; }
   text-transform: uppercase;
   margin-top: 4px;
 }
-.desktop-nav { display: none; gap: 22px; }
-.desktop-nav a { color: var(--silver); text-decoration: none; font-size: 0.95rem; }
+.desktop-nav { display: none; gap: 16px; }
+.desktop-nav a { color: var(--silver); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
 .desktop-nav a:hover,
 .desktop-nav a[aria-current="page"],
 .desktop-nav a[aria-current="page"]:hover { color: var(--gold); }
@@ -367,6 +367,17 @@ p { margin: 0; }
   box-shadow: 0 0 0 4px rgba(20, 22, 26, 0.45);
 }
 .lightbox-copy { color: var(--silver); margin-top: 14px; }
+
+.before-after-lead {
+  max-width: 38rem;
+  margin: -12px auto 28px;
+  text-align: center;
+  color: var(--silver);
+}
+.before-after-grid { display: grid; gap: 20px; }
+.before-card { padding: 16px; display: grid; gap: 12px; }
+.before-card h3 { font-size: 1.45rem; }
+.before-card p { color: var(--silver); }
 
 .rating-badge { text-align: center; color: var(--gold); margin: -12px 0 20px; font-weight: 600; }
 .carousel { position: relative; }
@@ -588,7 +599,7 @@ body.scroll-lock { overflow: hidden; }
 
 @media (min-width: 768px) {
   .section { padding: 96px 0; }
-  .services-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
+  .services-grid, .projects-grid, .before-after-grid { grid-template-columns: 1fr 1fr; }
   .skeleton-row, .trust-grid { grid-template-columns: repeat(3, 1fr); }
   .about-grid { grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 48px; }
   .contact-layout { grid-template-columns: 1.4fr 0.8fr; align-items: start; }
