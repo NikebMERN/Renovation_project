@@ -105,10 +105,10 @@ export function Projects() {
                 key={category}
                 type="button"
                 aria-pressed={selected}
-                className={`min-h-11 rounded-full px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal ${
+                className={`min-h-11 border-b-2 px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal ${
                   selected
-                    ? "bg-gold text-charcoal"
-                    : "border border-white/15 text-silver hover:border-gold/50 hover:text-white"
+                    ? "border-gold text-gold"
+                    : "border-transparent text-silver hover:text-white"
                 }`}
                 onClick={() => setFilter(category)}
               >
