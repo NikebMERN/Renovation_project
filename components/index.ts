@@ -1,8 +1,15 @@
+export { About } from "./About";
+export { BackToTop } from "./BackToTop";
+export { BeforeAfterSlider } from "./BeforeAfterSlider";
 export { BrandLogo } from "./BrandLogo";
 export { Button } from "./Button";
+export { Contact } from "./Contact";
 export { Container } from "./Container";
 export { Footer } from "./Footer";
 export { Hero } from "./Hero";
 export { Navbar } from "./Navbar";
+export { Projects } from "./Projects";
+export { Providers } from "./Providers";
 export { SectionHeading } from "./SectionHeading";
 export { Services } from "./Services";
+export { Testimonials } from "./Testimonials";
