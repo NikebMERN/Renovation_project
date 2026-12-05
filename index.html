@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script>document.documentElement.classList.add("js");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Samuel Solution | Remodeling and Renovation</title>
+    <meta name="description" content="The Samuel Solution handles remodeling, repairs, and renovations. Kitchens, bathrooms, flooring, painting, and more. Call 415-940-1598.">
+    <link rel="canonical" href="https://thesamuelsolution.com/">
+    <meta property="og:title" content="The Samuel Solution">
+    <meta property="og:description" content="Remodeling, repairs, and renovations done right.">
+    <meta property="og:url" content="https://thesamuelsolution.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="The Samuel Solution">
+    <meta name="twitter:description" content="Remodeling, repairs, and renovations done right.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "The Samuel Solution",
+        "url": "https://thesamuelsolution.com",
+        "telephone": "+1-415-940-1598",
+        "founder": {
+          "@type": "Person",
+          "name": "Samuel Gebremeskel"
+        },
+        "areaServed": "San Francisco Bay Area"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#home">
+          <span class="logo-name">The Samuel</span>
+          <span class="logo-mark">SOLUTION</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#services" data-nav="services">Services</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#testimonials" data-nav="testimonials">Testimonials</a>
+          <a href="#about" data-nav="about">About</a>
+          <a href="#contact" data-nav="contact">Contact</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href="#contact">Get a Free Quote</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="nav-backdrop" id="nav-backdrop"></div>
+    <nav class="drawer" id="mobile-menu" aria-label="Mobile" aria-hidden="true">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#testimonials" data-nav="testimonials">Testimonials</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="home" tabindex="-1">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="container hero-copy">
+          <h1 class="gradient-text reveal">We Do It All.</h1>
+          <p class="hero-lead reveal" style="transition-delay: 80ms">Remodeling, repairs, and renovations done right.</p>
+          <div class="hero-actions reveal" style="transition-delay: 160ms">
+            <a class="btn btn-primary" href="#contact">Get a Free Quote</a>
+            <a class="btn btn-outline" href="#projects">View Our Work</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2>We Do It All...</h2>
+          </div>
+          <div class="services-grid" id="services-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2>Our Work</h2>
+          </div>
+          <div class="filter-row" id="project-filters" role="group" aria-label="Filter projects"></div>
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="testimonials">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2>What Clients Say</h2>
+          </div>
+          <p class="rating-badge" id="rating-badge" hidden></p>
+          <div class="carousel" id="testimonial-carousel" tabindex="0" aria-label="Client reviews">
+            <div class="skeleton-row" id="testimonial-skeletons" aria-hidden="true">
+              <div class="card skeleton"></div>
+              <div class="card skeleton"></div>
+              <div class="card skeleton"></div>
+            </div>
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="testimonial-track"></div>
+            </div>
+            <div class="carousel-controls">
+              <button class="icon-btn" id="testimonial-prev" type="button" aria-label="Previous review">‹</button>
+              <div class="dots" id="testimonial-dots" role="tablist" aria-label="Choose a review"></div>
+              <button class="icon-btn" id="testimonial-next" type="button" aria-label="Next review">›</button>
+            </div>
+          </div>
+          <div class="review-actions">
+            <a class="btn btn-outline" id="google-review-link" href="#">Leave a Google Review</a>
+            <a class="btn btn-primary" id="share-experience-link" href="#">Share Your Experience</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-visual">
+              <div class="about-sun" aria-hidden="true"></div>
+              <figure class="about-frame about-reveal about-reveal-left">
+                <div data-parallax>
+                  <!-- REPLACE: portrait photo images/about-samuel.jpg -->
+                  <img src="/images/about-samuel.jpg" width="800" height="1000" alt="Samuel Gebremeskel, founder of The Samuel Solution" loading="lazy">
+                </div>
+                <!-- REPLACE: badge years [10] -->
+                <span class="about-badge">[10]+ Years of Craftsmanship</span>
+              </figure>
+            </div>
+            <div class="about-copy">
+              <p class="eyebrow about-reveal" style="transition-delay: 60ms">About Us</p>
+              <h2 class="about-reveal" style="transition-delay: 120ms">Meet The <span class="gradient-text">Samuel</span> Solution</h2>
+              <div class="gold-line about-reveal" style="transition-delay: 160ms"></div>
+              <p class="about-reveal" style="transition-delay: 200ms">The Samuel Solution was built on a simple idea: your home should be fixed, improved, and finished by one team you can trust.</p>
+              <p class="about-reveal" style="transition-delay: 260ms">Founded by Samuel Gebremeskel, we handle everything from small repairs to full remodels. Kitchens, bathrooms, flooring, painting, drywall, stucco, electric, plumbing, decks, fences, and more. You don't need to juggle five different contractors. One call covers it all.</p>
+              <!-- REPLACE: years in business [X] and service area [City / Bay Area] -->
+              <p class="about-reveal" style="transition-delay: 320ms">For [X] years, we've served homeowners across [City / Bay Area] with honest pricing, clean work sites, and craftsmanship that lasts. We show up on time, communicate clearly, and treat your home like our own.</p>
+              <blockquote class="pull-quote about-reveal" style="transition-delay: 380ms">Whatever the project, big or small, we don't stop until you love the result.</blockquote>
+              <p class="signature about-reveal" style="transition-delay: 420ms">Samuel Gebremeskel, Founder</p>
+            </div>
+          </div>
+          <div class="trust-grid">
+            <article class="card trust-card about-reveal about-reveal-pop" style="transition-delay: 80ms">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <h3>Licensed &amp; Insured</h3>
+              <p>Work done right, with your protection in mind.</p>
+            </article>
+            <article class="card trust-card about-reveal about-reveal-pop" style="transition-delay: 160ms">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>
+              <h3>Reliable &amp; On Time</h3>
+              <p>Clear schedules and honest updates.</p>
+            </article>
+            <article class="card trust-card about-reveal about-reveal-pop" style="transition-delay: 240ms">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+              <h3>Quality Craftsmanship</h3>
+              <p>Attention to detail on every finish.</p>
+            </article>
+          </div>
+        </div>
+        <div class="stats-bar" id="stats-bar">
+          <div class="container stats-grid">
+            <!-- REPLACE: stat numbers. Edit each data-target: 10, 200, and 150. -->
+            <p>
+              <span class="stat-number" data-target="10">0</span><span class="stat-number" aria-hidden="true">+</span>
+              <span class="stat-label">Years Experience</span>
+            </p>
+            <p>
+              <span class="stat-number" data-target="200">0</span><span class="stat-number" aria-hidden="true">+</span>
+              <span class="stat-label">Projects Completed</span>
+            </p>
+            <p>
+              <span class="stat-number" data-target="150">0</span><span class="stat-number" aria-hidden="true">+</span>
+              <span class="stat-label">Happy Clients</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2>Get a Free Quote</h2>
+          </div>
+          <div class="contact-layout">
+            <form class="card form-card" id="quote-form" novalidate>
+              <label class="field">
+                <span>Name</span>
+                <input id="quote-name" name="name" type="text" autocomplete="name" required aria-describedby="quote-name-error">
+                <small class="field-error" id="quote-name-error"></small>
+              </label>
+              <label class="field">
+                <span>Phone</span>
+                <input id="quote-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="quote-phone-error">
+                <small class="field-error" id="quote-phone-error"></small>
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input id="quote-email" name="email" type="email" autocomplete="email" required aria-describedby="quote-email-error">
+                <small class="field-error" id="quote-email-error"></small>
+              </label>
+              <label class="field">
+                <span>Service</span>
+                <select id="quote-service" name="service" required aria-describedby="quote-service-error">
+                  <option value="">Select a service</option>
+                </select>
+                <small class="field-error" id="quote-service-error"></small>
+              </label>
+              <label class="field">
+                <span>Message</span>
+                <textarea id="quote-message" name="message" required aria-describedby="quote-message-error"></textarea>
+                <small class="field-error" id="quote-message-error"></small>
+              </label>
+              <p class="form-status" id="form-status" role="status" tabindex="-1"></p>
+              <button class="btn btn-primary" type="submit">Request a Quote</button>
+            </form>
+            <aside class="contact-aside">
+              <a class="btn btn-primary" href="tel:4159401598" aria-label="Call 415-940-1598">415-940-1598</a>
+              <a href="https://thesamuelsolution.com">thesamuelsolution.com</a>
+              <figure class="qr-frame">
+                <!-- REPLACE: review QR image images/review-qr-placeholder.png -->
+                <img src="/images/review-qr-placeholder.png" width="240" height="240" alt="Placeholder QR code for leaving a review" loading="lazy">
+              </figure>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <hr class="footer-rule">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="#home">
+            <span class="logo-name">The Samuel</span>
+            <span class="logo-mark">SOLUTION</span>
+          </a>
+          <p class="footer-note">Owner Samuel Gebremeskel</p>
+        </div>
+        <div>
+          <p class="eyebrow">Contact</p>
+          <p><a href="tel:4159401598">415-940-1598</a></p>
+          <p><a href="https://thesamuelsolution.com">thesamuelsolution.com</a></p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-hidden="true">
+      <div class="lightbox-panel">
+        <div class="lightbox-head">
+          <div>
+            <p class="eyebrow" id="dialog-category"></p>
+            <h3 id="dialog-title"></h3>
+          </div>
+          <button class="icon-btn" id="dialog-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="compare" id="compare">
+          <img id="compare-after" alt="" width="960" height="640" draggable="false">
+          <img id="compare-before" alt="" width="960" height="640" draggable="false">
+          <span class="compare-label before">Before</span>
+          <span class="compare-label after">After</span>
+          <button class="compare-handle" id="compare-handle" type="button" role="slider" aria-label="Reveal before photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+        </div>
+        <p class="lightbox-copy" id="dialog-description"></p>
+      </div>
+    </div>
+
+    <script src="/js/config.js"></script>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
