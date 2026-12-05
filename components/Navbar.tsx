@@ -11,7 +11,38 @@ import { navLinks } from "@/data/site";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState("top");
   const panelId = useId();
+
+  useEffect(() => {
+    const ids = ["top", "services", "projects", "about", "contact"];
+
+    const updateActive = () => {
+      let current = "top";
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 160) current = id;
+      }
+      setActiveId(current);
+    };
+
+    const frame = requestAnimationFrame(updateActive);
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("hashchange", updateActive);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("hashchange", updateActive);
+    };
+  }, []);
+
+  const linkClass = (href: string) => {
+    const id = href.replace("#", "");
+    const active = activeId === id;
+    return `rounded-sm text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal ${
+      active ? "text-gold" : "text-silver hover:text-white"
+    }`;
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -30,7 +61,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-charcoal/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-charcoal/95">
       <Container className="flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
         <BrandLogo />
 
@@ -42,7 +73,8 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-silver transition hover:text-white"
+              aria-current={activeId === link.href.replace("#", "") ? "page" : undefined}
+              className={linkClass(link.href)}
             >
               {link.label}
             </Link>
@@ -57,7 +89,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 text-white transition hover:border-gold/50 hover:text-gold lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 text-white transition hover:border-gold/50 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls={panelId}
@@ -104,7 +136,14 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="rounded-md px-3 py-3 text-base font-medium text-silver transition hover:bg-white/5 hover:text-white"
+                    aria-current={
+                      activeId === link.href.replace("#", "") ? "page" : undefined
+                    }
+                    className={`rounded-md px-3 py-3 text-base font-medium transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      activeId === link.href.replace("#", "")
+                        ? "text-gold"
+                        : "text-silver hover:text-white"
+                    }`}
                     onClick={() => setOpen(false)}
                   >
                     {link.label}

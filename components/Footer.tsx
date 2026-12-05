@@ -26,7 +26,7 @@ export function Footer() {
               <li>
                 <a
                   href={site.phoneHref}
-                  className="transition hover:text-white"
+                  className="rounded-sm transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {site.phone}
                 </a>
@@ -36,7 +36,7 @@ export function Footer() {
                   href={site.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="rounded-sm transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {site.websiteLabel}
                 </a>
@@ -54,7 +54,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-silver transition hover:text-white"
+                    className="rounded-sm text-silver transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     {link.label}
                   </Link>

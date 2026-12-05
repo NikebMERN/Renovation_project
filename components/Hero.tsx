@@ -70,13 +70,16 @@ function SunRays() {
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-charcoal sm:min-h-[calc(100svh-4.5rem)]">
+    <section
+      id="top"
+      className="relative flex min-h-[calc(100svh-4rem)] scroll-mt-24 items-center overflow-hidden bg-charcoal sm:min-h-[calc(100svh-4.5rem)]"
+    >
       <SunRays />
 
       <Container className="relative z-10 py-20 sm:py-28">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <motion.h1
-            className="font-display text-5xl font-semibold tracking-tight text-gold-gradient sm:text-6xl lg:text-7xl"
+            className="font-display text-4xl font-semibold tracking-tight text-gold-gradient sm:text-6xl lg:text-7xl"
             custom={0.1}
             initial="hidden"
             animate="visible"
