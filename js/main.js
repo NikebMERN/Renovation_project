@@ -284,6 +284,11 @@ function initAbout() {
 
 function initStats() {
   const bar = document.querySelector("#stats-bar");
+  const years = new Date().getFullYear() - (window.SITE_CONFIG?.startYear || 2002);
+  const badge = document.querySelector("#years-badge");
+  if (badge) badge.textContent = `${years}+ Years of Craftsmanship`;
+  const yearsStat = document.querySelector("#years-stat");
+  if (yearsStat) yearsStat.dataset.target = String(years);
   const numbers = [...bar.querySelectorAll("[data-target]")];
   function writeFinal() {
     numbers.forEach((node) => {
@@ -409,7 +414,7 @@ function initForm() {
       status.textContent = "Thanks. Your project details were emailed to The Samuel Solution. We will reply soon.";
     } catch {
       status.classList.add("error");
-      status.textContent = "We could not email your request. Please call 415-940-1598.";
+      status.textContent = "We could not email your request. Please call (415) 940-1598.";
     } finally {
       button.disabled = false;
       status.focus();
