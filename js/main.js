@@ -389,7 +389,8 @@ function initForm() {
       return;
     }
 
-    const endpoint = window.SITE_CONFIG?.quoteEndpoint || "/quote.php";
+    let endpoint = window.SITE_CONFIG?.quoteEndpoint || "/quote.php";
+    if (!endpoint || /PASTE_|formspree\.io/i.test(endpoint)) endpoint = "/quote.php";
     const honeypot = form.querySelector("#quote-company");
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;

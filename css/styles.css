@@ -218,7 +218,7 @@ p { margin: 0; }
   left: 50%;
   top: 46%;
   transform: translate(-50%, -50%);
-  opacity: 0.14;
+  opacity: 0.28;
   pointer-events: none;
   z-index: 0;
 }
