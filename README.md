@@ -8,7 +8,28 @@ python3 -m http.server 8080
 
 Then visit `http://127.0.0.1:8080`.
 
-Reviews fall back to `data/testimonials.js` until the Vercel function and Google credentials are in place. The quote form will not pretend to send until `quoteEndpoint` in `js/config.js` is a real Formspree URL.
+Reviews fall back to `data/testimonials.js` until the Vercel function and Google credentials are in place.
+
+## Quote emails
+
+Submitting Get a Free Quote posts to `quote.php`, which emails the project details to `Info@thesamuelsolution.com` and copies `Thesamuelsolution@gmail.com`. The visitor’s address is the reply-to, so a reply from the inbox goes to the customer.
+
+The site has to run on a host with PHP. From this folder:
+
+```bash
+php -S 127.0.0.1:8080
+```
+
+On a typical PHP host, `mail()` sends the message. To use an SMTP account instead, set these in the server environment (never in the page):
+
+```
+QUOTE_SMTP_HOST=smtp.gmail.com
+QUOTE_SMTP_PORT=587
+QUOTE_SMTP_USER=
+QUOTE_SMTP_PASS=
+```
+
+`QUOTE_TO`, `QUOTE_CC`, and `QUOTE_FROM` can override the default inboxes. See `.env.example`.
 
 ## Google reviews and the review form
 

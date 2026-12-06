@@ -549,6 +549,17 @@ section[id] { scroll-margin-top: var(--header-h); }
 .field select[aria-invalid="true"],
 .field textarea[aria-invalid="true"] { border-color: #ffb4b4; }
 .field-error { min-height: 1.1em; color: #ffb4b4; font-size: 0.85rem; }
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.hp-field input {
+  width: 1px;
+  height: 1px;
+}
 .form-status { min-height: 1.4em; font-weight: 600; }
 .form-status.success { color: var(--gold); }
 .form-status.error { color: #ffb4b4; }

@@ -209,7 +209,13 @@
             <h2>Get a Free Quote</h2>
           </div>
           <div class="contact-layout">
-            <form class="card form-card" id="quote-form" novalidate>
+            <form class="card form-card" id="quote-form" action="/quote.php" method="post" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label>
+                  Company website
+                  <input id="quote-company" name="company_website" type="text" tabindex="-1" autocomplete="off">
+                </label>
+              </div>
               <label class="field">
                 <span>Name</span>
                 <input id="quote-name" name="name" type="text" autocomplete="name" required aria-describedby="quote-name-error">

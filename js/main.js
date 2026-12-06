@@ -384,31 +384,32 @@ function initForm() {
       return;
     }
 
-    const endpoint = window.SITE_CONFIG?.quoteEndpoint || "";
-    if (endpoint.includes("PASTE_FORM_ID")) {
-      status.classList.add("error");
-      status.textContent = "Add your Formspree form id in js/config.js before this form can send a quote.";
-      status.focus();
-      status.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
-      return;
-    }
-
+    const endpoint = window.SITE_CONFIG?.quoteEndpoint || "/quote.php";
+    const honeypot = form.querySelector("#quote-company");
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, service, message }),
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          service,
+          message,
+          company_website: honeypot ? honeypot.value : "",
+        }),
       });
-      if (!response.ok) throw new Error("request failed");
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok === false) throw new Error("request failed");
       form.reset();
       rules.forEach(([key]) => fields[key].setAttribute("aria-invalid", "false"));
       status.classList.add("success");
-      status.textContent = "Thanks. Your request was received.";
+      status.textContent = "Thanks. Your project details were emailed to The Samuel Solution. We will reply soon.";
     } catch {
       status.classList.add("error");
-      status.textContent = "We could not send your request. Please call 415-940-1598.";
+      status.textContent = "We could not email your request. Please call 415-940-1598.";
     } finally {
       button.disabled = false;
       status.focus();
