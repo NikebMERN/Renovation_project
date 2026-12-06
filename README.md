@@ -31,6 +31,8 @@ QUOTE_SMTP_PASS=
 
 `QUOTE_TO`, `QUOTE_CC`, and `QUOTE_FROM` can override the default inboxes. See `.env.example`.
 
+To send the same quote through Formspree later, copy `.env.example` to `.env` and set `FORMSPREE_FORM_ID` to the id in your form URL (`https://formspree.io/f/yourid`). Leave it blank until then. The page keeps posting to `quote.php`, which reads that file on the server. Do not put the id in `js/config.js`.
+
 ## Google reviews and the review form
 
 1. Create a Google Cloud project and an API key.
