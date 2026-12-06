@@ -126,15 +126,26 @@ function renderProjects() {
     });
     const list = active === "All" ? projects : projects.filter((project) => project.category === active);
     grid.innerHTML = list
-      .map(
-        (project, index) => `<button class="project-card reveal" type="button" data-index="${projects.indexOf(project)}" style="transition-delay:${(index % 3) * 80}ms" aria-label="${escapeHtml(project.title)}, ${escapeHtml(project.category)}">
-          <img src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="eager" decoding="async">
-          <span class="overlay"><strong>${escapeHtml(project.title)}</strong><span>${escapeHtml(project.category)}</span></span>
-        </button>`,
-      )
+      .map((project, index) => {
+        const sourceIndex = projects.indexOf(project);
+        return `<article class="card project-card reveal" style="transition-delay:${(index % 3) * 80}ms">
+          <div class="compare">
+            <img class="compare-after" src="${project.afterImage}" alt="${escapeHtml(project.title)} after the work" width="${project.width}" height="${project.height}" loading="eager" decoding="async" draggable="false">
+            <img class="compare-before" data-compare-before src="${project.beforeImage}" alt="${escapeHtml(project.title)} before the work" width="${project.width}" height="${project.height}" loading="eager" decoding="async" draggable="false">
+            <span class="compare-label before">Before</span>
+            <span class="compare-label after">After</span>
+            <button class="compare-handle" data-compare-handle type="button" role="slider" aria-label="Compare before and after for ${escapeHtml(project.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+          </div>
+          <button class="project-open" type="button" data-index="${sourceIndex}">
+            <strong>${escapeHtml(project.title)}</strong>
+            <span>${escapeHtml(project.category)}</span>
+          </button>
+        </article>`;
+      })
       .join("");
-    grid.querySelectorAll(".project-card").forEach((card) => {
-      card.addEventListener("click", () => openLightbox(projects[Number(card.dataset.index)], card));
+    grid.querySelectorAll(".compare").forEach((compare) => bindCompare(compare));
+    grid.querySelectorAll(".project-open").forEach((button) => {
+      button.addEventListener("click", () => openLightbox(projects[Number(button.dataset.index)], button));
     });
     observeReveals(grid);
   }
@@ -187,28 +198,6 @@ function bindCompare(root) {
   });
   setRatio(0.5);
   return setRatio;
-}
-
-function renderBeforeAfter() {
-  const grid = document.querySelector("#before-after-grid");
-  grid.innerHTML = projects
-    .map(
-      (project, index) => `<article class="card before-card reveal" style="transition-delay:${(index % 2) * 80}ms">
-        <p class="eyebrow">${escapeHtml(project.category)}</p>
-        <h3>${escapeHtml(project.title)}</h3>
-        <div class="compare">
-          <img class="compare-after" src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="${index < 2 ? "eager" : "lazy"}" decoding="async" draggable="false">
-          <img class="compare-before" data-compare-before src="${project.beforeImage}" alt="${escapeHtml(project.title)} before renovation" width="${project.width}" height="${project.height}" loading="${index < 2 ? "eager" : "lazy"}" decoding="async" draggable="false">
-          <span class="compare-label before">Before</span>
-          <span class="compare-label after">After</span>
-          <button class="compare-handle" data-compare-handle type="button" role="slider" aria-label="Reveal the before photo for ${escapeHtml(project.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
-        </div>
-        <p>${escapeHtml(project.description)}</p>
-      </article>`,
-    )
-    .join("");
-  grid.querySelectorAll(".compare").forEach((compare) => bindCompare(compare));
-  observeReveals(grid);
 }
 
 function openLightbox(project, trigger) {
@@ -445,7 +434,6 @@ initScrollSpy();
 observeReveals();
 renderServices();
 renderProjects();
-renderBeforeAfter();
 initLightbox();
 initTestimonials();
 initAbout();
