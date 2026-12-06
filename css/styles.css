@@ -279,19 +279,46 @@ p { margin: 0; }
 }
 .filter-btn[aria-pressed="true"] { color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
 
+.projects-lead {
+  max-width: 40rem;
+  margin: -12px auto 28px;
+  text-align: center;
+  color: var(--silver);
+}
 .project-card {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius);
   overflow: hidden;
-  cursor: pointer;
+  text-align: left;
   background: var(--surface);
-  aspect-ratio: 3 / 2;
 }
-.project-card img { width: 100%; height: 100%; object-fit: cover; display: block; background: #2a2418; }
+.project-card .compare { border-radius: 0; }
+.project-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-open strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.project-open span {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .project-card .overlay {
   position: absolute;
   inset: auto 0 0 0;
@@ -411,17 +438,6 @@ p { margin: 0; }
   box-shadow: 0 0 0 4px rgba(20, 22, 26, 0.45);
 }
 .lightbox-copy { color: var(--silver); margin-top: 14px; }
-
-.before-after-lead {
-  max-width: 38rem;
-  margin: -12px auto 28px;
-  text-align: center;
-  color: var(--silver);
-}
-.before-after-grid { display: grid; gap: 20px; }
-.before-card { padding: 16px; display: grid; gap: 12px; }
-.before-card h3 { font-size: 1.45rem; }
-.before-card p { color: var(--silver); }
 
 .rating-badge { text-align: center; color: var(--gold); margin: -12px 0 20px; font-weight: 600; }
 .carousel { position: relative; }
@@ -548,8 +564,7 @@ p { margin: 0; }
 .js .about-reveal-pop { transform: scale(0.92); }
 .about-reveal-pop.visible { transform: none; }
 .js .about-frame,
-.js .project-card,
-.js .before-card {
+.js .project-card {
   opacity: 1;
   transform: none;
 }
@@ -672,7 +687,7 @@ body.scroll-lock { overflow: hidden; }
 
 @media (min-width: 768px) {
   .section { padding: 96px 0; }
-  .services-grid, .projects-grid, .before-after-grid, .area-list { grid-template-columns: 1fr 1fr; }
+  .services-grid, .projects-grid, .area-list { grid-template-columns: 1fr 1fr; }
   .service-groups { grid-template-columns: 1fr 1fr 1fr; }
   .skeleton-row, .trust-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid { grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 48px; }
