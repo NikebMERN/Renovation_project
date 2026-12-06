@@ -17,6 +17,40 @@ const DEFAULT_CC = 'Thesamuelsolution@gmail.com';
 const DEFAULT_FROM = 'Info@thesamuelsolution.com';
 const FROM_NAME = 'The Samuel Solution';
 
+function load_dotenv(string $path): void
+{
+    if (!is_readable($path)) {
+        return;
+    }
+    $lines = file($path, FILE_IGNORE_NEW_LINES);
+    if ($lines === false) {
+        return;
+    }
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#')) {
+            continue;
+        }
+        $split = strpos($line, '=');
+        if ($split === false) {
+            continue;
+        }
+        $key = trim(substr($line, 0, $split));
+        $value = trim(substr($line, $split + 1));
+        if ($key === '' || getenv($key) !== false) {
+            continue;
+        }
+        $quoted = strlen($value) >= 2 && ($value[0] === '"' || $value[0] === "'") && $value[strlen($value) - 1] === $value[0];
+        if ($quoted) {
+            $value = substr($value, 1, -1);
+        }
+        putenv($key . '=' . $value);
+        $_ENV[$key] = $value;
+    }
+}
+
+load_dotenv(__DIR__ . '/.env');
+
 function env_value(string $key, string $fallback): string
 {
     $value = getenv($key);
@@ -66,6 +100,46 @@ function field(array $data, string $key): string
 function valid_phone(string $phone): bool
 {
     return preg_match('/^(?:\+1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}$/', $phone) === 1;
+}
+
+function formspree_endpoint(): string
+{
+    $value = env_value('FORMSPREE_FORM_ID', '');
+    if ($value === '' || preg_match('/PASTE|your_form|TODO|example/i', $value) === 1) {
+        return '';
+    }
+    if (preg_match('#^https://formspree\\.io/f/[A-Za-z0-9]+$#', $value) === 1) {
+        return $value;
+    }
+    if (preg_match('/^[A-Za-z0-9]+$/', $value) === 1) {
+        return 'https://formspree.io/f/' . $value;
+    }
+    return '';
+}
+
+function send_formspree(string $url, array $payload): void
+{
+    $body = json_encode($payload, JSON_UNESCAPED_UNICODE);
+    if ($body === false) {
+        throw new RuntimeException('Could not encode the quote.');
+    }
+    $context = stream_context_create([
+        'http' => [
+            'method' => 'POST',
+            'header' => "Accept: application/json\r\nContent-Type: application/json\r\n",
+            'content' => $body,
+            'timeout' => 15,
+            'ignore_errors' => true,
+        ],
+    ]);
+    $result = file_get_contents($url, false, $context);
+    $status = 0;
+    if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $match) === 1) {
+        $status = (int) $match[1];
+    }
+    if ($result === false || $status < 200 || $status >= 300) {
+        throw new RuntimeException('Formspree rejected the quote (' . $status . ').');
+    }
 }
 
 function build_message(string $name, string $phone, string $email, string $service, string $message): string
@@ -281,6 +355,24 @@ if ($cc !== '' && !filter_var($cc, FILTER_VALIDATE_EMAIL)) {
 
 $subject = 'New project quote: ' . $service . ' from ' . $name;
 $body = build_message($name, $phone, $email, $service, $message);
+
+$formspree = formspree_endpoint();
+if ($formspree !== '') {
+    try {
+        send_formspree($formspree, [
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone,
+            'service' => $service,
+            'message' => $message,
+            '_replyto' => $email,
+            '_subject' => $subject,
+        ]);
+        respond(200, ['ok' => true]);
+    } catch (Throwable $error) {
+        error_log('Formspree failed, sending by mail: ' . $error->getMessage());
+    }
+}
 
 try {
     deliver($to, $cc, $from, $email, $subject, $body);
