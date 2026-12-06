@@ -115,7 +115,7 @@ export function initTestimonials() {
       return;
     }
     try {
-      const response = await fetch(`/api/testimonials?source=${encodeURIComponent(source)}`);
+      const response = await fetch(`api/testimonials?source=${encodeURIComponent(source)}`);
       if (!response.ok) throw new Error("request failed");
       const data = await response.json();
       if (!data || !Array.isArray(data.items) || data.items.length === 0) {

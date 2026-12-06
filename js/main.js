@@ -128,7 +128,7 @@ function renderProjects() {
     grid.innerHTML = list
       .map(
         (project, index) => `<button class="project-card reveal" type="button" data-index="${projects.indexOf(project)}" style="transition-delay:${(index % 3) * 80}ms" aria-label="${escapeHtml(project.title)}, ${escapeHtml(project.category)}">
-          <img src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="lazy">
+          <img src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="eager" decoding="async">
           <span class="overlay"><strong>${escapeHtml(project.title)}</strong><span>${escapeHtml(project.category)}</span></span>
         </button>`,
       )
@@ -197,8 +197,8 @@ function renderBeforeAfter() {
         <p class="eyebrow">${escapeHtml(project.category)}</p>
         <h3>${escapeHtml(project.title)}</h3>
         <div class="compare">
-          <img class="compare-after" src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="lazy" draggable="false">
-          <img class="compare-before" data-compare-before src="${project.beforeImage}" alt="${escapeHtml(project.title)} before renovation" width="${project.width}" height="${project.height}" loading="lazy" draggable="false">
+          <img class="compare-after" src="${project.afterImage}" alt="${escapeHtml(project.title)} after renovation" width="${project.width}" height="${project.height}" loading="${index < 2 ? "eager" : "lazy"}" decoding="async" draggable="false">
+          <img class="compare-before" data-compare-before src="${project.beforeImage}" alt="${escapeHtml(project.title)} before renovation" width="${project.width}" height="${project.height}" loading="${index < 2 ? "eager" : "lazy"}" decoding="async" draggable="false">
           <span class="compare-label before">Before</span>
           <span class="compare-label after">After</span>
           <button class="compare-handle" data-compare-handle type="button" role="slider" aria-label="Reveal the before photo for ${escapeHtml(project.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
@@ -389,8 +389,8 @@ function initForm() {
       return;
     }
 
-    let endpoint = window.SITE_CONFIG?.quoteEndpoint || "/quote.php";
-    if (!endpoint || /PASTE_|formspree\.io/i.test(endpoint)) endpoint = "/quote.php";
+    let endpoint = window.SITE_CONFIG?.quoteEndpoint || "quote.php";
+    if (!endpoint || /PASTE_|formspree\.io/i.test(endpoint)) endpoint = "quote.php";
     const honeypot = form.querySelector("#quote-company");
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
